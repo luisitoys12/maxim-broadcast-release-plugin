@@ -11,7 +11,6 @@ Este repositorio contiene las compilaciones de producción oficiales listas para
 1.  **[MaximBroadcast-Setup.exe](https://github.com/luisitoys12/maxim-broadcast-release-plugin/raw/main/MaximBroadcast-Setup.exe)**: Instalador inteligente todo-en-uno que configura el plugin nativo en tu OBS Studio (incluyendo los nuevos docks nativos de Playout y Editor) y crea el acceso directo a la estación de Playout.
 2.  **[MaximRemote.apk (Android)](https://github.com/luisitoys12/maxim-broadcast-release-plugin/raw/main/MaximRemote.apk)**: Aplicación móvil híbrida para tablets y teléfonos Android que combina la **Mesa de Control Playout** (remota) con el **Diseñador de Overlays** (local y 100% offline).
 3.  **[MaximEditor.exe (PC)](https://github.com/luisitoys12/maxim-broadcast-release-plugin/raw/main/MaximEditor.exe)**: Editor gráfico de escritorio para Windows, optimizado localmente para diseñar zócalos y overlays sin consumo de red.
-4.  **[Maxim to OBS Extension (Adobe CEP)](https://github.com/luisitoys12/maxim-broadcast-release-plugin/raw/main/maxim-to-obs-adobe.zip)**: Panel de integración bidireccional para **Adobe Premiere Pro, After Effects y Photoshop**. *Nota: Este componente es de código cerrado y requiere clave de licencia comercial.*
 
 ---
 
