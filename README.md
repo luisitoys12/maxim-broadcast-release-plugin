@@ -1,48 +1,63 @@
-# Maxim Broadcast — Suite Profesional de Playout, Plugins para OBS y Adobe
+# Maxim Broadcast — playout y gráficos para OBS Studio
 
-¡Bienvenido a **Maxim Broadcast**! Esta es la suite de producción en vivo y automatización televisiva definitiva, optimizada sobre la base del popular plugin StreamFX para OBS Studio 32+. Diseñada para flujos de trabajo profesionales en televisión, radio online, producción en vivo y creadores de contenido avanzados.
+Maxim Broadcast es un conjunto de herramientas de emisión construido alrededor de **OBS Studio**, pensado para radios online y canales de TV pequeños que operan con una sola persona: playout, gráficos en pantalla y control remoto en un solo lugar, en vez de armar y pagar varias herramientas sueltas.
 
----
-
-## 🚀 Componentes de la Suite y Descargas Directas
-
-Este repositorio contiene las compilaciones de producción oficiales listas para su uso. Puedes descargarlas directamente haciendo clic en los siguientes enlaces (parámetro de descarga forzada habilitado para dispositivos móviles):
-
-1.  **[MaximBroadcast-Setup.exe](https://github.com/luisitoys12/maxim-broadcast-release-plugin/raw/main/MaximBroadcast-Setup.exe)**: Instalador inteligente todo-en-uno que configura el plugin nativo en tu OBS Studio (incluyendo los nuevos docks nativos de Playout y Editor) y crea el acceso directo a la estación de Playout.
-2.  **[MaximRemote.apk (Android)](https://github.com/luisitoys12/maxim-broadcast-release-plugin/raw/main/MaximRemote.apk)**: Aplicación móvil híbrida para tablets y teléfonos Android que combina la **Mesa de Control Playout** (remota) con el **Diseñador de Overlays** (local y 100% offline).
-3.  **[MaximEditor.exe (PC)](https://github.com/luisitoys12/maxim-broadcast-release-plugin/raw/main/MaximEditor.exe)**: Editor gráfico de escritorio para Windows, optimizado localmente para diseñar zócalos y overlays sin consumo de red.
+Sitio del proyecto: **https://maximbroadcast.net**
 
 ---
 
-## 📺 Características Principales
+## Qué hay en este repositorio
 
-*   **Paneles Nativos C++ en OBS Studio**: Zócalos y paneles (docks) de Playout y Editor integrados directamente en la interfaz de OBS mediante widgets Qt nativos, 100% offline y sin consumo de recursos del navegador.
-*   **App Móvil Unificada (APK)**: ¡Dile adiós a la versión web! La aplicación Android te permite conectarte de forma remota a tu playout (mediante IP o escaneo de código QR) y a la vez diseñar zócalos y tercios inferiores de forma offline directamente en tu dispositivo móvil.
-*   **Integración Bidireccional OBS ↔ Adobe**: La extensión CEP conecta tus programas de diseño con tu transmisión en vivo mediante WebSocket:
-    *   *Marcadores Dinámicos*: Al cambiar de escena en OBS, se inyectan marcadores de forma automática en la línea de tiempo activa de Premiere o After Effects.
-    *   *Control de Reproducción*: Controla la reproducción o pausa del proyecto de Adobe directamente desde los triggers de OBS.
-    *   *Sincronización de Fotogramas*: Exporta tu lienzo activo y actualiza la fuente de imagen de OBS al instante.
-*   **Filtros Nativos de TV (OBS 32+)**: Filtros de vídeo basados en StreamFX v1.0.0 Beta 750 libre de duplicación visual de filtros en las señales de attach/detach y desenfoque optimizado.
-*   **Estación Playout & CG**: Control interactivo de logotipos en pantalla, marquesinas móviles (Ticker), widgets de chat y cintillos de redes sociales.
-*   **Cancelación de Ruido con IA**: Algoritmos nativos de remoción de eco acústico (AEC) y supresión de ruidos ambientales sin consumo excesivo de CPU.
-*   **Maxim Flashback**: Generador de boletines de noticias generativos mediante voces artificiales (TTS de Microsoft gratis).
+- **Compilaciones listas para usar**: `MaximBroadcast-Setup.exe` (instalador del plugin para OBS en Windows), `MaximEditor.exe` (editor de overlays de escritorio) y `MaximRemote.apk` (mando y editor para Android).
+- **El sitio del proyecto**: `index.html`, `about.html`, `editor.html`, `procrastin.html`.
+- **El código fuente de la extensión de Adobe** en [`adobe-extension/`](adobe-extension/): el panel CEP que conecta Premiere Pro, After Effects y Photoshop con OBS.
+- **Notas de versión**: `RELEASE_NOTES.md`.
+
+## Estado del código
+
+Este repositorio se publica bajo **GNU General Public License v2** (ver [`LICENSE`](LICENSE)).
+
+Hoy el código fuente disponible aquí es el de la extensión de Adobe y el del sitio. El fuente del programa principal (el plugin de OBS, la estación de playout y la app Android) **todavía no es público**: vivía en una máquina que ya no existe y está en reconstrucción. Cuando esté de vuelta se publicará en este mismo repositorio, bajo la misma licencia.
+
+Si algo de lo que hay aquí te sirve y quieres el fuente de una parte concreta, abre un issue.
+
+## Descargas
+
+1. **[MaximBroadcast-Setup.exe](https://github.com/luisitoys12/maxim-broadcast-release-plugin/raw/main/MaximBroadcast-Setup.exe)**: instalador todo-en-uno que configura el plugin nativo en tu OBS Studio (incluyendo los docks de Playout y Editor) y crea el acceso directo a la estación de Playout.
+2. **[MaximRemote.apk (Android)](https://github.com/luisitoys12/maxim-broadcast-release-plugin/raw/main/MaximRemote.apk)**: aplicación móvil para tablets y teléfonos Android que combina la **Mesa de Control Playout** (remota) con el **Diseñador de Overlays** (local y sin conexión).
+3. **[MaximEditor.exe (PC)](https://github.com/luisitoys12/maxim-broadcast-release-plugin/raw/main/MaximEditor.exe)**: editor gráfico de escritorio para Windows para diseñar zócalos y overlays sin consumo de red.
+
+## Características principales
+
+* **Paneles nativos C++ en OBS Studio**: zócalos y paneles (docks) de Playout y Editor integrados en la interfaz de OBS mediante widgets Qt nativos, sin navegador de por medio.
+* **App móvil unificada (APK)**: conexión remota al playout por IP o escaneo de código QR, y diseño de zócalos y tercios inferiores sin conexión.
+* **Integración OBS ↔ Adobe**: la extensión CEP conecta los programas de diseño con la transmisión en vivo por WebSocket.
+    * *Marcadores dinámicos*: al cambiar de escena en OBS se inyectan marcadores en la línea de tiempo activa de Premiere o After Effects.
+    * *Control de reproducción*: reproduce o pausa el proyecto de Adobe desde los triggers de OBS.
+    * *Sincronización de fotogramas*: exporta el lienzo activo y actualiza la fuente de imagen de OBS.
+* **Filtros nativos de TV (OBS 32+)**: filtros de vídeo basados en StreamFX v1.0.0 Beta 750.
+* **Estación Playout & CG**: control de logotipos en pantalla, marquesinas (ticker), widgets de chat y cintillos de redes sociales.
+* **Cancelación de ruido**: remoción de eco acústico (AEC) y supresión de ruido ambiental sin consumo excesivo de CPU.
+* **Maxim Flashback**: generador de boletines de noticias con voces TTS de Microsoft.
 
 ---
 
-## ⚙️ Guía Rápida de Instalación
+## Instalación
 
-### 1. Servidor Playout y Plugin OBS (Windows)
-1.  Asegúrate de cerrar OBS Studio por completo.
-2.  Ejecuta **`MaximBroadcast-Setup.exe`**. El instalador detectará de forma automática tu carpeta de OBS Studio e instalará los plugins correspondientes.
-3.  Al finalizar, inicia la estación **Maxim Playout** desde el acceso directo de tu Escritorio.
+### 1. Playout y plugin de OBS (Windows)
+
+1. Cierra OBS Studio por completo.
+2. Ejecuta **`MaximBroadcast-Setup.exe`**. El instalador detecta la carpeta de OBS Studio e instala los plugins.
+3. Al terminar, abre **Maxim Playout** desde el acceso directo del escritorio.
 
 ### 2. Extensión de Adobe (CEP)
-1.  Descomprime el archivo `maxim-to-obs-adobe.zip`.
-2.  Copia la carpeta resultante en la ruta de extensiones comunes de tu sistema:
-    *   Windows: `C:\Program Files (x86)\Common Files\Adobe\CEP\extensions\com.maxim.to.obs`
-3.  Abre Premiere, After Effects o Photoshop, y ve a **Ventana** -> **Extensiones** -> **Maxim to OBS**.
-4.  Introduce tu clave de licencia para activar la integración.
+
+1. Copia la carpeta [`adobe-extension/`](adobe-extension/) a la ruta de extensiones comunes:
+   * Windows: `C:\Program Files (x86)\Common Files\Adobe\CEP\extensions\com.maxim.to.obs`
+   (También funciona el `maxim-to-obs-adobe.zip` que ya estaba en el repositorio.)
+2. Abre Premiere Pro, After Effects o Photoshop y ve a **Ventana → Extensiones → Maxim to OBS**.
+3. La extensión no está firmada, así que Adobe exige habilitar el modo de depuración de CEP (`PlayerDebugMode`) para cargarla. Los detalles están en [`adobe-extension/README.md`](adobe-extension/README.md).
 
 ---
 
-*Desarrollado para Maxim TV. ¡Apoyamos las transmisiones de alta calidad!*
+*Desarrollado para Maxim TV. Apoyamos las transmisiones de alta calidad.*
