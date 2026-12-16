@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ExtensionManifest Version="6.0" ExtensionBundleId="com.maxim.to.obs" ExtensionBundleVersion="1.0.0"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <ExtensionList>
+        <Extension Id="com.maxim.to.obs.panel" Version="1.0.0" />
+    </ExtensionList>
+    <ExecutionEnvironment>
+        <HostList>
+            <!-- Premiere Pro -->
+            <Host Name="PPRO" Version="[14.0,99.9]" />
+            <!-- After Effects -->
+            <Host Name="AEFT" Version="[17.0,99.9]" />
+            <!-- Photoshop -->
+            <Host Name="PHXS" Version="[21.0,99.9]" />
+        </HostList>
+        <LocaleList>
+            <Locale Code="All" />
+        </LocaleList>
+        <RequiredRuntimeList>
+            <RequiredRuntime Name="CSXS" Version="6.0" />
+        </RequiredRuntimeList>
+    </ExecutionEnvironment>
+    <DispatchInfoList>
+        <Extension Id="com.maxim.to.obs.panel">
+            <DispatchInfo>
+                <Resources>
+                    <MainPath>./index.html</MainPath>
+                    <ScriptPath>./host.jsx</ScriptPath>
+                    <CEFCommandLine>
+                        <Parameter>--enable-nodejs</Parameter>
+                        <Parameter>--mixed-context</Parameter>
+                    </CEFCommandLine>
+                </Resources>
+                <Lifecycle>
+                    <AutoStart>true</AutoStart>
+                </Lifecycle>
+                <UI>
+                    <Type>Panel</Type>
+                    <Menu>Maxim to OBS</Menu>
+                    <Geometry>
+                        <Size>
+                            <Width>320</Width>
+                            <Height>500</Height>
+                        </Size>
+                        <MinSize>
+                            <Width>280</Width>
+                            <Height>400</Height>
+                        </MinSize>
+                        <MaxSize>
+                            <Width>600</Width>
+                            <Height>900</Height>
+                        </MaxSize>
+                    </Geometry>
+                </UI>
+            </DispatchInfo>
+        </Extension>
+    </DispatchInfoList>
+</ExtensionManifest>
