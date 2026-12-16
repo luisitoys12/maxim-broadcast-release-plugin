@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maxim to OBS - Panel de Integración</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0b0c10;
+            --panel-bg: #121214;
+            --border-color: rgba(255, 255, 255, 0.08);
+            --accent-blue: #00d2ff;
+            --accent-green: #30d158;
+            --accent-red: #ff453a;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --glow-color: rgba(0, 210, 255, 0.25);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            padding: 16px;
+            font-size: 13px;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        header h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--accent-blue);
+            letter-spacing: 1px;
+            text-shadow: 0 0 10px var(--glow-color);
+        }
+
+        header p {
+            font-size: 10px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 2px;
+        }
+
+        /* Card panels */
+        .card {
+            background-color: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+
+        .card-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--accent-blue);
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Form Controls */
+        .form-group {
+            margin-bottom: 12px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 10px;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+            text-transform: uppercase;
+        }
+
+        .form-control {
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 8px 10px;
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 12px;
+            outline: none;
+            transition: all 0.2s;
+        }
+
+        .form-control:focus {
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 5px rgba(0, 210, 255, 0.2);
+        }
+
+        /* Buttons */
+        .btn {
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.05);
+            color: #ffffff;
+            border: 1px solid var(--border-color);
+            padding: 10px;
+            font-size: 12px;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .btn:hover {
+            border-color: var(--accent-blue);
+            background-color: rgba(0, 210, 255, 0.08);
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-blue), #00a4ce);
+            color: #000000;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #4ce2ff, var(--accent-blue));
+            box-shadow: 0 0 10px rgba(0, 210, 255, 0.3);
+        }
+
+        .btn-danger {
+            background-color: rgba(255, 69, 58, 0.1);
+            color: var(--accent-red);
+            border: 1px solid var(--accent-red);
+        }
+
+        .btn-danger:hover {
+            background-color: var(--accent-red);
+            color: #000;
+        }
+
+        .status-badge {
+            font-size: 9px;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .status-red {
+            background-color: rgba(255, 69, 58, 0.15);
+            color: var(--accent-red);
+        }
+
+        .status-green {
+            background-color: rgba(48, 209, 88, 0.15);
+            color: var(--accent-green);
+        }
+
+        /* Views */
+        #license-view {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            height: 80vh;
+        }
+
+        #main-view {
+            display: none;
+        }
+
+        .error-text {
+            color: var(--accent-red);
+            font-size: 11px;
+            margin-top: 8px;
+            text-align: center;
+            display: none;
+        }
+
+        .app-status-box {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-color);
+            padding: 10px;
+            border-radius: 6px;
+            margin-bottom: 12px;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 6px;
+        }
+        .info-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .info-label {
+            color: var(--text-muted);
+            font-size: 11px;
+        }
+
+        .info-value {
+            font-weight: 600;
+            font-size: 11px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>MAXIM TO OBS</h1>
+            <p>Adobe Integration Suite</p>
+        </header>
+
+        <!-- License Verification View -->
+        <div id="license-view" class="card">
+            <div class="card-title">Activación de Licencia</div>
+            <p style="color: var(--text-muted); margin-bottom: 16px; font-size: 12px; line-height: 1.5;">
+                Maxim to OBS es un producto comercial de código cerrado. Por favor introduce tu clave de licencia para activar la integración con Premiere Pro, After Effects y Photoshop.
+            </p>
+            
+            <div class="form-group">
+                <label for="license-key">Clave de Licencia:</label>
+                <input type="text" id="license-key" class="form-control" placeholder="MAXIM-XXXX-XXXX-XXXX">
+            </div>
+
+            <button class="btn btn-primary" onclick="validateLicense()">ACTIVAR AHORA</button>
+            <div id="license-error" class="error-text">Licencia no válida. Formato: MAXIM-XXXX-XXXX-XXXX</div>
+            
+            <p style="font-size: 9px; color: var(--text-muted); text-align: center; margin-top: 20px;">
+                ¿No tienes licencia? Visita <a href="#" style="color: var(--accent-blue); text-decoration: none;">maximtv.com/licensing</a>
+            </p>
+        </div>
+
+        <!-- Main Product Dashboard (Locked behind license) -->
+        <div id="main-view">
+            <!-- App context status -->
+            <div class="card">
+                <div class="card-title">
+                    Estado de Host
+                    <span class="status-badge status-green">Licencia Activa</span>
+                </div>
+                
+                <div class="app-status-box">
+                    <div class="info-row">
+                        <span class="info-label">Aplicación:</span>
+                        <span class="info-value" id="adobe-app">Cargando...</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Elemento Activo:</span>
+                        <span class="info-value" id="active-item" style="color: var(--accent-blue);">Cargando...</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Detalles:</span>
+                        <span class="info-value" id="active-details">Cargando...</span>
+                    </div>
+                </div>
+
+                <button class="btn" onclick="syncAdobeData()">🔄 Sincronizar Host</button>
+            </div>
+
+            <!-- OBS Connection Settings -->
+            <div class="card">
+                <div class="card-title">
+                    Conexión OBS Studio
+                    <span id="obs-status" class="status-badge status-red">Desconectado</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="obs-host">Dirección WebSocket:</label>
+                    <input type="text" id="obs-host" class="form-control" value="localhost:4455">
+                </div>
+                <div class="form-group">
+                    <label for="obs-password">Contraseña:</label>
+                    <input type="password" id="obs-password" class="form-control" value="••••••••">
+                </div>
+
+                <button class="btn btn-primary" id="btn-connect" onclick="toggleOBSConnection()">CONECTAR A OBS</button>
+            </div>
+
+            <!-- Playout Controller -->
+            <div class="card">
+                <div class="card-title">Mesa de Playout (OBS)</div>
+                <div class="features-grid">
+                    <div style="display: flex; gap: 8px;">
+                        <button class="btn" onclick="sendPlayoutAction('OBS_WEBSOCKET_MEDIA_INPUT_ACTION_PLAY')">▶ PLAY</button>
+                        <button class="btn" onclick="sendPlayoutAction('OBS_WEBSOCKET_MEDIA_INPUT_ACTION_PAUSE')">⏸ PAUSE</button>
+                    </div>
+                    <div style="display: flex; gap: 8px; margin-top: 4px;">
+                        <button class="btn" onclick="sendPlayoutAction('OBS_WEBSOCKET_MEDIA_INPUT_ACTION_STOP')">⏹ STOP</button>
+                        <button class="btn" onclick="sendPlayoutAction('OBS_WEBSOCKET_MEDIA_INPUT_ACTION_NEXT')">⏭ SIG</button>
+                    </div>
+                    <div style="display: flex; gap: 8px; margin-top: 8px;">
+                        <button class="btn btn-primary" style="font-size: 11px; padding: 6px; width: 100%;" onclick="setSourceVisibleInObs('Playout Source', true)">Mostrar Playout</button>
+                        <button class="btn btn-danger" style="font-size: 11px; padding: 6px; width: 100%;" onclick="setSourceVisibleInObs('Playout Source', false)">Ocultar Playout</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Overlay Designer -->
+            <div class="card">
+                <div class="card-title">Diseñador de Overlays (OBS)</div>
+                <div class="features-grid">
+                    <p style="font-size: 10px; color: var(--text-muted); margin-bottom: 6px; text-transform: uppercase;">Plantillas Rápidas</p>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px;">
+                        <button class="btn" onclick="loadOverlayTemplate('cyberpunk')">Cyberpunk</button>
+                        <button class="btn" onclick="loadOverlayTemplate('corporate')">Elegante</button>
+                        <button class="btn" onclick="loadOverlayTemplate('esports')">Esports</button>
+                        <button class="btn" onclick="loadOverlayTemplate('news')">Noticias</button>
+                    </div>
+                    <div style="display: flex; gap: 8px; margin-top: 10px;">
+                        <button class="btn btn-primary" style="font-size: 11px; padding: 6px; width: 100%;" onclick="setSourceVisibleInObs('Maxim Overlay Source', true)">Mostrar Overlay</button>
+                        <button class="btn btn-danger" style="font-size: 11px; padding: 6px; width: 100%;" onclick="setSourceVisibleInObs('Maxim Overlay Source', false)">Ocultar Overlay</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Core Integration Tools -->
+            <div class="card">
+                <div class="card-title">Herramientas de Integración</div>
+                
+                <div class="features-grid">
+                    <button class="btn" onclick="sendActiveFrame()">
+                        🖼️ Enviar Fotograma a OBS
+                    </button>
+                    <button class="btn" onclick="toggleTimelineSync()">
+                        ⏱️ Sincronizar Timeline (Live)
+                    </button>
+                    <button class="btn" onclick="autoSetupOBS()">
+                        ⚙️ Configuración Automática OBS
+                    </button>
+                    <button class="btn btn-danger" onclick="deactivateLicense()" style="margin-top: 10px;">
+                        Desactivar Licencia
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script loading -->
+    <script src="./CSInterface.js"></script>
+    <script>
+
+    // --- Carpeta temporal del usuario actual ---
+    // La extension trabaja con archivos temporales que luego lee OBS. Se resuelve
+    // en tiempo de ejecucion para no depender de la ruta de una maquina concreta.
+    function maximTempDir() {
+        try {
+            if (typeof require !== 'undefined') {
+                var osMod = require('os');
+                var pathMod = require('path');
+                return pathMod.join(osMod.tmpdir(), '').replace(/\\/g, '/').replace(/\/$/, '');
+            }
+        } catch (e) {
+            console.error('No se pudo resolver la carpeta temporal', e);
+        }
+        return '.';
+    }
+    function maximTempFile(name) {
+        return maximTempDir() + '/' + name;
+    }
+        var csInterface = new CSInterface();
+        var obsConnected = false;
+        var timelineSyncing = false;
+        var socket = null;
+        var pendingRequests = new Map();
+
+        // On Load check license
+        window.onload = function() {
+            var savedKey = localStorage.getItem('maxim_license_key');
+            if (savedKey && savedKey.startsWith('MAXIM-')) {
+                showDashboard();
+            } else {
+                showLicenseScreen();
+            }
+        };
+
+        function showLicenseScreen() {
+            document.getElementById('license-view').style.display = 'block';
+            document.getElementById('main-view').style.display = 'none';
+        }
+
+        function showDashboard() {
+            document.getElementById('license-view').style.display = 'none';
+            document.getElementById('main-view').style.display = 'block';
+            syncAdobeData();
+        }
+
+        // Validate License
+        function validateLicense() {
+            var keyInput = document.getElementById('license-key').value.trim();
+            var pattern = /^MAXIM-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/i;
+            if (pattern.test(keyInput)) {
+                localStorage.setItem('maxim_license_key', keyInput);
+                document.getElementById('license-error').style.display = 'none';
+                showDashboard();
+            } else {
+                var err = document.getElementById('license-error');
+                err.style.display = 'block';
+                err.innerText = "Clave de Licencia no válida. Use el formato: MAXIM-XXXX-XXXX-XXXX";
+            }
+        }
+
+        function deactivateLicense() {
+            localStorage.removeItem('maxim_license_key');
+            if (socket) {
+                socket.close();
+            }
+            showLicenseScreen();
+        }
+
+        // Sync with ExtendScript
+        function syncAdobeData() {
+            csInterface.evalScript("getActiveAppInfo()", function(result) {
+                var info = { app: "Desconocido", hasActiveItem: false, itemName: "Ninguno", detail: "CEP no conectado" };
+                try {
+                    if (result && !result.startsWith("MOCK_ERROR") && !result.startsWith("Error")) {
+                        info = JSON.parse(result);
+                    } else {
+                        // fallback mock for standalone browser preview
+                        info = {
+                            app: "Adobe Premiere Pro (Mock)",
+                            hasActiveItem: true,
+                            itemName: "Secuencia Noticias Central.prproj",
+                            detail: "Timecode: 00:04:12:08 (29.97 fps)"
+                        };
+                    }
+                } catch (e) {
+                    console.error("Failed to parse ExtendScript info", e);
+                }
+
+                document.getElementById('adobe-app').innerText = info.app;
+                document.getElementById('active-item').innerText = info.itemName;
+                document.getElementById('active-details').innerText = info.detail;
+            });
+        }
+
+        // Send request promise helper
+        function sendObsRequest(type, data) {
+            if (!socket || socket.readyState !== WebSocket.OPEN) {
+                return Promise.reject(new Error("OBS WebSocket is not connected."));
+            }
+            let requestId = "req_" + Date.now() + "_" + Math.random().toString(36).substr(2, 9);
+            return new Promise((resolve, reject) => {
+                pendingRequests.set(requestId, { resolve, reject });
+                let msg = {
+                    op: 6,
+                    d: {
+                        requestType: type,
+                        requestId: requestId,
+                        requestData: data || {}
+                    }
+                };
+                socket.send(JSON.stringify(msg));
+                
+                // Timeout after 5 seconds
+                setTimeout(() => {
+                    if (pendingRequests.has(requestId)) {
+                        pendingRequests.delete(requestId);
+                        reject(new Error("Request timeout: " + type));
+                    }
+                }, 5000);
+            });
+        }
+
+        // Ensure Playout and Overlay Sources exist in OBS
+        async function ensureObsSourcesExist() {
+            if (!obsConnected || !socket) return;
+            
+            // Check if Playout Source exists
+            try {
+                await sendObsRequest("GetInputSettings", { inputName: "Playout Source" });
+            } catch (e) {
+                try {
+                    let currentScene = await sendObsRequest("GetCurrentProgramScene");
+                    let sceneName = currentScene.currentProgramSceneName;
+                    await sendObsRequest("CreateInput", {
+                        sceneName: sceneName,
+                        inputName: "Playout Source",
+                        inputKind: "ffmpeg_source",
+                        inputSettings: {},
+                        sceneItemEnabled: true
+                    });
+                } catch (err) {
+                    console.error("Error creating Playout Source:", err);
+                }
+            }
+            
+            // Check if Maxim Overlay Source exists
+            try {
+                await sendObsRequest("GetInputSettings", { inputName: "Maxim Overlay Source" });
+            } catch (e) {
+                try {
+                    let currentScene = await sendObsRequest("GetCurrentProgramScene");
+                    let sceneName = currentScene.currentProgramSceneName;
+                    await sendObsRequest("CreateInput", {
+                        sceneName: sceneName,
+                        inputName: "Maxim Overlay Source",
+                        inputKind: "image_source",
+                        inputSettings: {
+                            file: maximTempFile("maxim_overlay.png")
+                        },
+                        sceneItemEnabled: true
+                    });
+                } catch (err) {
+                    console.error("Error creating Maxim Overlay Source:", err);
+                }
+            }
+        }
+
+        // Playout Controller helper
+        async function sendPlayoutAction(action) {
+            if (!obsConnected) {
+                alert("⚠️ Conéctate a OBS Studio para controlar el Playout.");
+                return;
+            }
+            await ensureObsSourcesExist();
+            try {
+                await sendObsRequest("TriggerMediaInputAction", {
+                    inputName: "Playout Source",
+                    mediaAction: action
+                });
+            } catch (e) {
+                console.error("Error sending playout action:", e);
+            }
+        }
+
+        // Visibility Helper
+        async function setSourceVisibleInObs(sourceName, visible) {
+            if (!obsConnected) {
+                alert("⚠️ Conéctate a OBS Studio para controlar la visibilidad.");
+                return;
+            }
+            await ensureObsSourcesExist();
+            try {
+                let sceneRes = await sendObsRequest("GetCurrentProgramScene");
+                let sceneName = sceneRes.currentProgramSceneName;
+                
+                let itemIdRes = await sendObsRequest("GetSceneItemId", {
+                    sceneName: sceneName,
+                    sourceName: sourceName
+                });
+                let sceneItemId = itemIdRes.sceneItemId;
+                
+                await sendObsRequest("SetSceneItemEnabled", {
+                    sceneName: sceneName,
+                    sceneItemId: sceneItemId,
+                    sceneItemEnabled: visible
+                });
+            } catch (e) {
+                console.error("Error setting source visibility:", e);
+            }
+        }
+
+        // Overlay template rendering and saving
+        async function loadOverlayTemplate(templateName) {
+            if (!obsConnected) {
+                alert("⚠️ Conéctate a OBS Studio para cargar plantillas.");
+                return;
+            }
+            await ensureObsSourcesExist();
+            
+            let canvas = document.createElement('canvas');
+            canvas.width = 1920;
+            canvas.height = 1080;
+            let ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, 1920, 1080);
+            
+            if (templateName === 'cyberpunk') {
+                let grad = ctx.createLinearGradient(80, 830, 830, 970);
+                grad.addColorStop(0, '#FF0080');
+                grad.addColorStop(1, '#00D2FF');
+                ctx.fillStyle = grad;
+                
+                let slant = 140 * 0.25;
+                ctx.beginPath();
+                ctx.moveTo(80 + slant, 830);
+                ctx.lineTo(830, 830);
+                ctx.lineTo(830 - slant, 970);
+                ctx.lineTo(80, 970);
+                ctx.closePath();
+                ctx.fill();
+                
+                ctx.strokeStyle = '#FF0080';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+                
+                ctx.font = "bold 42px 'Orbitron', sans-serif";
+                ctx.shadowColor = '#00D2FF';
+                ctx.shadowBlur = 15;
+                ctx.fillStyle = '#FFFFFF';
+                ctx.fillText("MATCH LIVE", 140, 890);
+                
+                ctx.shadowBlur = 0;
+                ctx.font = "bold 20px 'Montserrat', sans-serif";
+                ctx.fillStyle = '#00D2FF';
+                ctx.fillText("STREAMING EN VIVO", 140, 940);
+                
+            } else if (templateName === 'corporate') {
+                ctx.fillStyle = '#0A0A0C';
+                ctx.beginPath();
+                ctx.roundRect ? ctx.roundRect(100, 830, 700, 130, 4) : ctx.rect(100, 830, 700, 130);
+                ctx.fill();
+                
+                ctx.strokeStyle = '#C5A059';
+                ctx.lineWidth = 1;
+                ctx.stroke();
+                
+                ctx.font = "bold 36px 'Playfair Display', serif";
+                ctx.fillStyle = '#C5A059';
+                ctx.fillText("Dr. Alejandro Mendoza", 140, 882);
+                
+                ctx.font = "bold 16px 'Inter', sans-serif";
+                ctx.fillStyle = '#A0A0AB';
+                ctx.fillText("DIRECTOR GENERAL DE EMISIONES", 140, 936);
+                
+            } else if (templateName === 'esports') {
+                let grad = ctx.createLinearGradient(80, 830, 730, 970);
+                grad.addColorStop(0, '#EB0F0F');
+                grad.addColorStop(1, '#141419');
+                ctx.fillStyle = grad;
+                
+                let arrow = 140 * 0.3;
+                ctx.beginPath();
+                ctx.moveTo(80, 830);
+                ctx.lineTo(730 - arrow, 830);
+                ctx.lineTo(730, 830 + 70);
+                ctx.lineTo(730 - arrow, 970);
+                ctx.lineTo(80, 970);
+                ctx.lineTo(80 + arrow, 830 + 70);
+                ctx.closePath();
+                ctx.fill();
+                
+                ctx.font = "bold 38px 'Orbitron', sans-serif";
+                ctx.shadowColor = '#FF453A';
+                ctx.shadowBlur = 15;
+                ctx.fillStyle = '#FFFFFF';
+                ctx.fillText("NUEVO RECORD", 150, 888);
+                
+                ctx.shadowBlur = 0;
+                ctx.font = "bold 18px 'Montserrat', sans-serif";
+                ctx.fillStyle = '#FFDD00';
+                ctx.fillText("Puntuación Máxima: 994,200 pts", 150, 942);
+                
+            } else if (templateName === 'news') {
+                ctx.fillStyle = '#FF453A';
+                ctx.fillRect(100, 810, 250, 40);
+                
+                ctx.fillStyle = '#FFFFFF';
+                ctx.fillRect(100, 850, 1000, 100);
+                
+                ctx.font = "bold 20px 'Segoe UI', sans-serif";
+                ctx.fillStyle = '#FFFFFF';
+                ctx.fillText("ÚLTIMA HORA", 125, 838);
+                
+                ctx.font = "bold 26px 'Inter', sans-serif";
+                ctx.fillStyle = '#111116';
+                ctx.fillText("Se reportan fuertes lluvias acompañadas de granizo en la ciudad.", 125, 910);
+            }
+            
+            try {
+                if (typeof require !== 'undefined') {
+                    let base64Data = canvas.toDataURL("image/png").replace(/^data:image\/png;base64,/, "");
+                    let fs = require('fs');
+                    let path = maximTempFile("maxim_overlay.png");
+                    fs.writeFileSync(path, Buffer.from(base64Data, 'base64'));
+                } else {
+                    console.log("Running in standard browser, skipped writing file to disk.");
+                }
+                
+                await sendObsRequest("SetInputSettings", {
+                    inputName: "Maxim Overlay Source",
+                    inputSettings: {
+                        file: maximTempFile("maxim_overlay.png")
+                    }
+                });
+            } catch (err) {
+                console.error("Failed to write template file:", err);
+            }
+        }
+
+        // OBS Connection (Real WebSocket Client supporting OBS v5)
+        function toggleOBSConnection() {
+            var statusBadge = document.getElementById('obs-status');
+            var btnConnect = document.getElementById('btn-connect');
+            
+            if (obsConnected) {
+                if (socket) {
+                    socket.close();
+                }
+                return;
+            }
+
+            var address = document.getElementById('obs-host').value.trim();
+            var wsUrl = "ws://" + address;
+
+            statusBadge.className = "status-badge status-red";
+            statusBadge.innerText = "Conectando...";
+            btnConnect.innerText = "CANCELAR";
+
+            try {
+                socket = new WebSocket(wsUrl);
+
+                socket.onopen = function(event) {
+                    console.log("WebSocket connected to " + wsUrl);
+                };
+
+                socket.onmessage = function(event) {
+                    var data = JSON.parse(event.data);
+                    
+                    // Hello message from OBS v5
+                    if (data.op === 0) {
+                        var identifyMsg = {
+                            op: 1,
+                            d: {
+                                rpcVersion: 1,
+                                eventSubscriptions: 1 | 4 | 32 // Scenes, Inputs, and General events
+                            }
+                        };
+                        socket.send(JSON.stringify(identifyMsg));
+                    }
+                    
+                    // Identified message from OBS v5
+                    if (data.op === 2) {
+                        obsConnected = true;
+                        statusBadge.className = "status-badge status-green";
+                        statusBadge.innerText = "Conectado";
+                        btnConnect.innerText = "DESCONECTAR";
+                        btnConnect.className = "btn btn-danger";
+                        alert("🔌 Conectado con éxito a OBS Studio WebSocket!");
+                        ensureObsSourcesExist();
+                    }
+
+                    // Response message from OBS v5
+                    if (data.op === 7) {
+                        let reqId = data.d.requestId;
+                        if (pendingRequests.has(reqId)) {
+                            let { resolve, reject } = pendingRequests.get(reqId);
+                            pendingRequests.delete(reqId);
+                            if (data.d.requestStatus.result) {
+                                resolve(data.d.responseData);
+                            } else {
+                                reject(new Error(data.d.requestStatus.comment));
+                            }
+                        }
+                    }
+
+                    // Event message from OBS v5
+                    if (data.op === 5) {
+                        var eventType = data.d.eventType;
+                        var eventData = data.d.eventData;
+
+                        if (eventType === "CurrentProgramSceneChanged") {
+                            var sceneName = eventData.sceneName;
+                            document.getElementById('active-details').innerText = "OBS Scene: " + sceneName;
+                            
+                            if (timelineSyncing) {
+                                csInterface.evalScript("addObsMarker('" + sceneName + "')", function(res) {
+                                    console.log("ExtendScript Marker Response: " + res);
+                                });
+                            }
+                        }
+
+                        if (eventType === "CustomEvent" || eventType === "VendorEvent") {
+                            if (eventData && eventData.action === "hostPlayback") {
+                                var playState = eventData.state;
+                                csInterface.evalScript("setHostPlayback('" + playState + "')", function(res) {
+                                    console.log("ExtendScript Playback Response: " + res);
+                                });
+                            }
+                        }
+                    }
+                };
+
+                socket.onclose = function(event) {
+                    obsConnected = false;
+                    statusBadge.className = "status-badge status-red";
+                    statusBadge.innerText = "Desconectado";
+                    btnConnect.innerText = "CONECTAR A OBS";
+                    btnConnect.className = "btn btn-primary";
+                    socket = null;
+                    console.log("WebSocket connection closed");
+                };
+
+                socket.onerror = function(error) {
+                    console.error("WebSocket error:", error);
+                    statusBadge.className = "status-badge status-red";
+                    statusBadge.innerText = "Error";
+                };
+
+            } catch (e) {
+                statusBadge.className = "status-badge status-red";
+                statusBadge.innerText = "Error";
+                alert("Error al conectar: " + e.message);
+            }
+        }
+
+        // Enviar fotograma activo
+        function sendActiveFrame() {
+            if (!obsConnected) {
+                alert("⚠️ Debes estar conectado a OBS Studio para sincronizar fotogramas.");
+                return;
+            }
+            
+            var tempFolder = maximTempDir();
+            csInterface.evalScript("exportFrameToPath('" + tempFolder + "')", function(result) {
+                alert("📷 " + result + "\nSincronizando con OBS... Envíando fotograma a la escena.");
+                
+                if (socket && obsConnected) {
+                    var reqMsg = {
+                        op: 6,
+                        d: {
+                            requestType: "SetInputSettings",
+                            requestId: "req_frame_sync",
+                            requestData: {
+                                inputName: "MaximFrameSource",
+                                inputSettings: {
+                                    file: tempFolder + "/photoshop_obs_frame.png"
+                                }
+                            }
+                        }
+                    };
+                    socket.send(JSON.stringify(reqMsg));
+                }
+            });
+        }
+
+        // Sincronizar timeline
+        function toggleTimelineSync() {
+            if (!obsConnected) {
+                alert("⚠️ Conéctate a OBS Studio para habilitar la sincronización en vivo.");
+                return;
+            }
+
+            if (timelineSyncing) {
+                timelineSyncing = false;
+                alert("⏱️ Marcadores Dinámicos: Sincronización desactivada.");
+            } else {
+                timelineSyncing = true;
+                alert("⏱️ Marcadores Dinámicos: Sincronización ACTIVADA. Al cambiar de escena en OBS, se creará un marcador en tu timeline de Adobe.");
+            }
+        }
+
+        // Setup OBS
+        function autoSetupOBS() {
+            if (!obsConnected) {
+                alert("⚠️ Conéctate a OBS Studio para configurar las fuentes.");
+                return;
+            }
+            
+            if (socket && obsConnected) {
+                var reqMsg = {
+                    op: 6,
+                    d: {
+                        requestType: "CreateInput",
+                        requestId: "req_create_source",
+                        requestData: {
+                            sceneName: "Escena",
+                            inputName: "MaximFrameSource",
+                            inputKind: "image_source",
+                            inputSettings: {
+                                file: maximTempFile("photoshop_obs_frame.png")
+                            },
+                            sceneItemEnabled: true
+                        }
+                    }
+                };
+                socket.send(JSON.stringify(reqMsg));
+                alert("⚙️ Configuración Automática Enviada a OBS:\n- Creando/verificando fuente 'MaximFrameSource' en la escena activa.");
+            }
+        }
+    </script>
+</body>
+</html>
