@@ -365,7 +365,7 @@ h2 {
 .pagehead::before {
   content: "";
   position: absolute; inset: 0;
-  background-image: radial-gradient(60% 120% at 20% 0%, rgba(140, 107, 255, 0.14), transparent 70%);
+  background-image: radial-gradient(75% 90% at 18% -10%, rgba(140, 107, 255, 0.13), transparent 62%);
   pointer-events: none;
 }
 .pagehead .wrap { position: relative; }
@@ -457,6 +457,8 @@ footer.site { border-top: 1px solid var(--line); padding: 56px 0 32px; backgroun
   .nav a { padding: 12px 8px; font-size: 15px; }
   .nav a[aria-current="page"]::after { display: none; }
   .navcheck:checked ~ .nav { display: flex; }
+  .navcheck:checked ~ .navtoggle span:nth-child(1) { transform: translateY(3.5px) rotate(45deg); }
+  .navcheck:checked ~ .navtoggle span:nth-child(2) { transform: translateY(-3.5px) rotate(-45deg); }
   .topbar__cta { display: none; }
   .hero { padding: 56px 0 52px; }
   section.block { padding: 64px 0; }
