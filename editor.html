@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Descargas y documentación — Maxim Broadcast</title>
-<meta name="description" content="Centro de descargas de Maxim Broadcast: instalador de la suite para OBS Studio, Maxim Editor para PC y la app para Android, con requisitos y verificación.">
+<meta name="description" content="Centro de descargas de Maxim Broadcast: suite para Linux, plugin para OBS en Windows, Maxim Editor y la app para Android, con requisitos y verificación.">
 <meta name="theme-color" content="#0a0a0d">
 <link rel="icon" href="media/icon.svg" type="image/svg+xml">
 <link rel="icon" href="media/icon.png" sizes="512x512">
@@ -40,7 +40,7 @@
     <div class="wrap">
       <div class="sec-label">Descargas</div>
       <h1>Descargas y documentación</h1>
-      <p>Los archivos oficiales de la suite, con su tamaño y su huella SHA-256 para que compruebes que la descarga llegó completa.</p>
+      <p>Los archivos oficiales, con su tamaño y su huella SHA-256 para que compruebes que la descarga llegó completa.</p>
     </div>
   </section>
 
@@ -50,37 +50,47 @@
         <div class="callout__icon">NOTA</div>
         <div>
           <h3>El sitio no sustituye a la suite</h3>
-          <p>El playout y la edición solo existen en las aplicaciones nativas. Descarga la suite para PC o la APK para Android y trabaja sin conexión, con todas las funciones.</p>
+          <p>El playout y la edición solo existen en las aplicaciones nativas. Descarga la suite para Windows o para Linux, el plugin para OBS o la APK para Android, y trabaja sin conexión.</p>
         </div>
       </div>
 
       <div class="downloads">
         <article class="card">
-          <div class="card__tag"><span class="mono">Windows · .exe</span><span class="mono">23.9 MB</span></div>
-          <h3>Suite Playout + Plugin</h3>
-          <p>Instalador todo en uno: plugin nativo para OBS Studio 32+, estación de playout y accesos directos en el escritorio.</p>
+          <div class="card__tag"><span class="mono">Windows 64 · .zip</span><span class="mono">21.7 MiB</span></div>
+          <h3>Suite para Windows</h3>
+          <p>Playout y control para Windows 64. Necesita Node.js 22 o más nuevo instalado en el equipo.</p>
           <div class="card__foot">
-            <a class="btn btn--primary" href="https://github.com/luisitoys12/maxim-broadcast-release-plugin/raw/main/MaximBroadcast-Setup.exe">Descargar instalador</a>
-            <span class="hash" title="7f7ef1dc640f673f88d2f2e9bc008a89f8c0728f74eb6ac0fb12197f5a092794">SHA-256 7f7ef1dc640f673f…</span>
+            <a class="btn btn--primary" href="https://github.com/luisitoys12/maxim-broadcast-release-plugin/releases/download/v0.1.0/maxim-suite-0.1.0-win64.zip" target="_blank" rel="noopener">Descargar suite Windows</a>
+            <span class="hash" title="400f57bd77453a99eeef2dce2656439009a87060e1fd933265dda42aa74d1c4a">SHA-256 400f57bd77453a99…</span>
           </div>
         </article>
 
         <article class="card">
-          <div class="card__tag"><span class="mono">Windows · .exe</span><span class="mono">213 KB</span></div>
-          <h3>Maxim Editor PC</h3>
-          <p>Aplicación de escritorio nativa para diseñar zócalos, overlays y tercios inferiores con aceleración local.</p>
+          <div class="card__tag"><span class="mono">Linux x64 · .tar.xz</span><span class="mono">17.1 MiB</span></div>
+          <h3>Suite para Linux</h3>
+          <p>Playout, overlays y control en un solo paquete para Linux x64.</p>
           <div class="card__foot">
-            <a class="btn btn--ghost" href="https://github.com/luisitoys12/maxim-broadcast-release-plugin/raw/main/MaximEditor.exe">Descargar editor</a>
-            <span class="hash" title="1347478a8cca23cd49f19023b50ce0b8ae36b47f9047f8c0f0daafaf3bf1c8b5">SHA-256 1347478a8cca23cd…</span>
+            <a class="btn btn--ghost" href="https://github.com/luisitoys12/maxim-broadcast-release-plugin/releases/download/v0.1.0/maxim-suite-0.1.0-linux-x64.tar.xz" target="_blank" rel="noopener">Descargar suite Linux</a>
+            <span class="hash" title="bd85f227128f5d0f1a87a70417ee7eab2ab9dd6468457b52a87b102d326e8e46">SHA-256 bd85f227128f5d0f…</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card__tag"><span class="mono">Windows 64 · .zip</span><span class="mono">22.8 MiB</span></div>
+          <h3>Plugin para OBS</h3>
+          <p>Contenido para copiar dentro de la carpeta de OBS Studio, no un instalador de doble clic. Plugin nativo para OBS Studio 32+.</p>
+          <div class="card__foot">
+            <a class="btn btn--ghost" href="https://github.com/luisitoys12/maxim-broadcast-release-plugin/releases/download/v0.1.0/maxim-obs-plugin-2.6.0-win64.zip" target="_blank" rel="noopener">Descargar plugin</a>
+            <span class="hash" title="adc1b314497f0c4cfc2fc9695b9922f62e5be34e2dcf3482c2fb7e2001c74ce1">SHA-256 adc1b314497f0c4c…</span>
           </div>
         </article>
 
         <article class="card">
           <div class="card__tag"><span class="mono">Android · .apk</span><span class="mono">12.9 MB</span></div>
           <h3>APK Android</h3>
-          <p>App híbrida: mesa de playout remota y diseñador de overlays local, sin conexión, en tu tableta o teléfono.</p>
+          <p>App híbrida: mesa de playout remota y diseñador de overlays local, sin conexión. Al abrir la APK, Android pedirá autorizar la instalación desde el navegador.</p>
           <div class="card__foot">
-            <a class="btn btn--ghost" href="https://github.com/luisitoys12/maxim-broadcast-release-plugin/raw/main/MaximRemote.apk">Descargar APK</a>
+            <a class="btn btn--ghost" href="https://github.com/luisitoys12/maxim-broadcast-release-plugin/releases/download/v0.1.0/MaximRemote.apk">Descargar APK</a>
             <span class="hash" title="561339f89f7356b3b78a0e392339f664a950bcbd026bded1bd443892a6dc3cd6">SHA-256 561339f89f7356b3…</span>
           </div>
         </article>
@@ -95,19 +105,19 @@
           <div class="sec-label">Requisitos</div>
           <h2>Antes de instalar</h2>
         </div>
-        <p>La suite se instala sobre una copia de OBS Studio 32 o superior. Cierra OBS antes de ejecutar el instalador.</p>
+        <p>El plugin necesita OBS Studio 32 o superior. Cierra OBS antes de copiar los archivos.</p>
       </div>
 
       <div class="steps">
         <div class="step">
-          <div class="step__num">PC</div>
-          <h3>Windows 10 u 11</h3>
-          <p>OBS Studio 32 o superior instalado. El instalador copia el plugin y registra el menú <strong>Maxim Broadcast</strong>.</p>
+          <div class="step__num">WINDOWS</div>
+          <h3>OBS Studio 32 o superior</h3>
+          <p>El zip del plugin se descomprime dentro de la carpeta de OBS Studio; no es un instalador de doble clic. La suite para Windows se arranca con <code>run-suite.bat</code> y necesita Node.js 22 o más nuevo.</p>
         </div>
         <div class="step">
-          <div class="step__num">MÓVIL</div>
-          <h3>Android</h3>
-          <p>Al abrir la APK, Android pedirá autorizar la instalación desde el navegador. Es el paso normal para cualquier APK fuera de Play Store.</p>
+          <div class="step__num">LINUX</div>
+          <h3>Suite completa</h3>
+          <p>Se descomprime y se ejecuta desde su carpeta, sin dependencias extra.</p>
         </div>
         <div class="step">
           <div class="step__num">VERIFICAR</div>
@@ -125,7 +135,7 @@
       <div class="closing__box">
         <div>
           <h2>Código y versiones</h2>
-          <p>El instalador, el editor y la APK se publican en el repositorio del proyecto.</p>
+          <p>El código y las versiones se publican en el repositorio del proyecto.</p>
         </div>
         <a class="btn btn--ghost" href="https://github.com/luisitoys12/maxim-broadcast-release-plugin" target="_blank" rel="noopener">Abrir GitHub</a>
       </div>
