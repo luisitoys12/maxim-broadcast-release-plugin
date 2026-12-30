@@ -35,7 +35,7 @@ Si algo de lo que hay aquí te sirve y quieres el fuente de una parte concreta, 
     * *Marcadores dinámicos*: al cambiar de escena en OBS se inyectan marcadores en la línea de tiempo activa de Premiere o After Effects.
     * *Control de reproducción*: reproduce o pausa el proyecto de Adobe desde los triggers de OBS.
     * *Sincronización de fotogramas*: exporta el lienzo activo y actualiza la fuente de imagen de OBS.
-* **Filtros nativos de TV (OBS 32+)**: filtros de vídeo basados en StreamFX v1.0.0 Beta 750.
+* **Filtros nativos de TV (OBS 32+)**: filtros de vídeo propios para OBS Studio 32 y superiores.
 * **Estación Playout & CG**: control de logotipos en pantalla, marquesinas (ticker), widgets de chat y cintillos de redes sociales.
 * **Cancelación de ruido**: remoción de eco acústico (AEC) y supresión de ruido ambiental sin consumo excesivo de CPU.
 * **Maxim Flashback**: generador de boletines de noticias con voces TTS de Microsoft.
