@@ -1,318 +1,176 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Maxim Broadcast - Documentación Oficial y Descargas</title>
-    <!-- Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@600;800&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg-color: #08080a;
-            --panel-bg: rgba(18, 18, 24, 0.85);
-            --border-color: rgba(255, 255, 255, 0.08);
-            --accent-blue: #00d2ff;
-            --accent-green: #30d158;
-            --accent-orange: #ff9f0a;
-            --accent-red: #ff453a;
-            --text-color: #f3f4f6;
-            --text-muted: #9ca3af;
-            --glow-color: rgba(0, 210, 255, 0.25);
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        body {
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            font-family: 'Inter', sans-serif;
-            line-height: 1.6;
-            padding: 40px 20px;
-        }
-
-        .container {
-            max-width: 900px;
-            margin: 0 auto;
-        }
-
-        /* Ambient Glow Backgrounds */
-        .ambient-radial-1 {
-            position: absolute;
-            width: 800px;
-            height: 800px;
-            background: radial-gradient(circle, rgba(0, 210, 255, 0.05) 0%, rgba(8, 8, 10, 0) 70%);
-            top: -300px;
-            right: -200px;
-            z-index: -1;
-            pointer-events: none;
-        }
-
-        /* Header */
-        header {
-            text-align: center;
-            margin-bottom: 40px;
-        }
-
-        header h1 {
-            font-family: 'Outfit', sans-serif;
-            font-size: 36px;
-            font-weight: 800;
-            color: var(--accent-blue);
-            letter-spacing: 1px;
-            text-shadow: 0 0 15px var(--glow-color);
-        }
-
-        header p {
-            color: var(--text-muted);
-            font-size: 16px;
-            margin-top: 8px;
-        }
-
-        /* Discontinuation Notice */
-        .warning-banner {
-            background: linear-gradient(135deg, rgba(255, 69, 58, 0.15) 0%, rgba(255, 159, 10, 0.05) 100%);
-            border: 1px solid var(--accent-red);
-            border-radius: 12px;
-            padding: 24px;
-            margin-bottom: 40px;
-            display: flex;
-            align-items: flex-start;
-            gap: 16px;
-        }
-
-        .warning-icon {
-            font-size: 24px;
-            flex-shrink: 0;
-        }
-
-        .warning-content h3 {
-            color: #ffffff;
-            font-family: 'Outfit', sans-serif;
-            font-size: 16px;
-            font-weight: 600;
-            margin-bottom: 6px;
-        }
-
-        .warning-content p {
-            color: var(--text-muted);
-            font-size: 14px;
-        }
-
-        /* Section Layout */
-        h2 {
-            font-family: 'Outfit', sans-serif;
-            font-size: 22px;
-            font-weight: 700;
-            margin-bottom: 20px;
-            color: #ffffff;
-            border-bottom: 1px solid var(--border-color);
-            padding-bottom: 8px;
-        }
-
-        .grid-downloads {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 24px;
-            margin-bottom: 40px;
-        }
-
-        .download-card {
-            background-color: var(--panel-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: 24px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            transition: all 0.25s;
-        }
-
-        .download-card:hover {
-            border-color: var(--accent-blue);
-            transform: translateY(-2px);
-        }
-
-        .card-header h3 {
-            font-family: 'Outfit', sans-serif;
-            font-size: 18px;
-            color: #ffffff;
-            margin-bottom: 8px;
-        }
-
-        .card-header p {
-            color: var(--text-muted);
-            font-size: 13px;
-            margin-bottom: 20px;
-        }
-
-        .btn-download {
-            background-color: rgba(255, 255, 255, 0.05);
-            color: #ffffff;
-            border: 1px solid var(--border-color);
-            padding: 12px;
-            text-align: center;
-            text-decoration: none;
-            border-radius: 8px;
-            font-weight: 600;
-            font-size: 13px;
-            transition: all 0.2s;
-            cursor: pointer;
-            display: block;
-        }
-
-        .btn-download:hover {
-            border-color: var(--accent-blue);
-            background-color: rgba(0, 210, 255, 0.08);
-            box-shadow: 0 0 10px rgba(0, 210, 255, 0.15);
-        }
-
-        .btn-blue {
-            background: linear-gradient(135deg, var(--accent-blue), #009dbf);
-            color: #000;
-            border: none;
-        }
-        .btn-blue:hover {
-            background: linear-gradient(135deg, #4ce2ff, var(--accent-blue));
-            box-shadow: 0 0 15px rgba(0, 210, 255, 0.3);
-        }
-
-        .btn-green {
-            background: linear-gradient(135deg, var(--accent-green), #1c8c34);
-            color: #000;
-            border: none;
-        }
-        .btn-green:hover {
-            background: linear-gradient(135deg, #46ff73, var(--accent-green));
-            box-shadow: 0 0 15px rgba(48, 209, 88, 0.3);
-        }
-
-        .btn-orange {
-            background: linear-gradient(135deg, var(--accent-orange), #b26a00);
-            color: #000;
-            border: none;
-        }
-        .btn-orange:hover {
-            background: linear-gradient(135deg, #ffb340, var(--accent-orange));
-            box-shadow: 0 0 15px rgba(255, 159, 10, 0.3);
-        }
-
-        /* Documentation Content */
-        .doc-section {
-            background-color: var(--panel-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: 32px;
-            margin-bottom: 40px;
-        }
-
-        .doc-step {
-            margin-bottom: 24px;
-        }
-
-        .doc-step:last-child {
-            margin-bottom: 0;
-        }
-
-        .doc-step h4 {
-            font-family: 'Outfit', sans-serif;
-            color: var(--accent-blue);
-            font-size: 15px;
-            margin-bottom: 8px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .doc-step p {
-            color: var(--text-muted);
-            font-size: 14px;
-            padding-left: 24px;
-        }
-
-        code {
-            background-color: rgba(255,255,255,0.06);
-            padding: 2px 6px;
-            border-radius: 4px;
-            font-family: monospace;
-            color: #ffffff;
-            font-size: 13px;
-        }
-
-        ol {
-            padding-left: 20px;
-            margin-top: 10px;
-        }
-
-        li {
-            margin-bottom: 8px;
-            font-size: 14px;
-            color: var(--text-muted);
-        }
-
-        strong {
-            color: #ffffff;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Descargas y documentación — Maxim Broadcast</title>
+<meta name="description" content="Centro de descargas de Maxim Broadcast: instalador de la suite para OBS Studio, Maxim Editor para PC y la app para Android, con requisitos y verificación.">
+<meta name="theme-color" content="#0a0a0d">
+<link rel="icon" href="media/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
 
-    <div class="ambient-radial-1"></div>
+<header class="topbar">
+  <div class="wrap topbar__inner">
+    <a class="brand" href="index.html" aria-label="Maxim Broadcast, inicio">
+      <img src="media/icon.svg" alt="" width="30" height="30">
+      <span class="brand__name">Maxim <span>Broadcast</span></span>
+    </a>
+    <input class="navcheck" type="checkbox" id="navcheck" aria-label="Abrir menú">
+    <label class="navtoggle" for="navcheck" aria-hidden="true"><span></span><span></span></label>
+    <nav class="nav" aria-label="Principal">
+      <a href="index.html">Producto</a>
+      <a href="about.html">Guía</a>
+      <a href="editor.html" aria-current="page">Descargas</a>
+      <a href="https://github.com/luisitoys12/maxim-broadcast-release-plugin" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+    <a class="btn btn--primary btn--sm topbar__cta" href="#archivos">Descargar</a>
+  </div>
+</header>
 
-    <div class="container">
-        <!-- Header -->
-        <header>
-            <h1>MAXIM BROADCAST</h1>
-            <p>Documentación y Manual del Usuario</p>
-        </header>
+<main>
 
-        <!-- Warning Discontinuation Notice -->
-        <div class="warning-banner">
-            <div class="warning-icon">⚠️</div>
-            <div class="warning-content">
-                <h3>Funciones Limitadas en Navegador</h3>
-                <p>
-                    La versión web interactiva cuenta con funciones limitadas. Descarga nuestras aplicaciones nativas para obtener todo el potencial disponible, incluyendo la suite completa para PC y la aplicación móvil <strong>APK para Android</strong> de forma offline y local.
-                </p>
-            </div>
-        </div>
-
-        <!-- Section: Download Center -->
-        <h2>Centro de Descargas Oficial</h2>
-        <div class="grid-downloads">
-            <!-- APK Android -->
-            <div class="download-card">
-                <div class="card-header">
-                    <h3>APK Android (Móvil)</h3>
-                    <p>App híbrida que combina la mesa de Playout remota con el diseñador de overlays local y offline en tu tableta o teléfono móvil.</p>
-                </div>
-                <a href="https://github.com/luisitoys12/maxim-broadcast-release-plugin/raw/main/MaximRemote.apk" class="btn-download btn-blue">Descargar APK</a>
-            </div>
-
-            <!-- Maxim Editor -->
-            <div class="download-card">
-                <div class="card-header">
-                    <h3>Maxim Editor PC (.exe)</h3>
-                    <p>Aplicación de escritorio nativa para diseñar zócalos, overlays y tercios inferiores de alto rendimiento con aceleración local.</p>
-                </div>
-                <a href="https://github.com/luisitoys12/maxim-broadcast-release-plugin/raw/main/MaximEditor.exe" class="btn-download btn-green">Descargar Editor PC</a>
-            </div>
-
-            <!-- Playout y Plugin -->
-            <div class="download-card">
-                <div class="card-header">
-                    <h3>Suite Playout & OBS</h3>
-                    <p>Instalador inteligente todo-en-uno que configura el plugin nativo en OBS Studio 32+ y añade la estación de Playout en PC.</p>
-                </div>
-                <a href="https://github.com/luisitoys12/maxim-broadcast-release-plugin/raw/main/MaximBroadcast-Setup.exe" class="btn-download">Descargar Suite</a>
-            </div>
-
-        </div>
-
+  <section class="pagehead">
+    <div class="wrap">
+      <div class="sec-label">Descargas</div>
+      <h1>Descargas y documentación</h1>
+      <p>Los archivos oficiales de la suite, con su tamaño y su huella SHA-256 para que compruebes que la descarga llegó completa.</p>
     </div>
+  </section>
+
+  <section class="block" id="archivos">
+    <div class="wrap">
+      <div class="callout">
+        <div class="callout__icon">NOTA</div>
+        <div>
+          <h3>El sitio no sustituye a la suite</h3>
+          <p>El playout y la edición solo existen en las aplicaciones nativas. Descarga la suite para PC o la APK para Android y trabaja sin conexión, con todas las funciones.</p>
+        </div>
+      </div>
+
+      <div class="downloads">
+        <article class="card">
+          <div class="card__tag"><span class="mono">Windows · .exe</span><span class="mono">23.9 MB</span></div>
+          <h3>Suite Playout + Plugin</h3>
+          <p>Instalador todo en uno: plugin nativo para OBS Studio 32+, estación de playout y accesos directos en el escritorio.</p>
+          <div class="card__foot">
+            <a class="btn btn--primary" href="https://github.com/luisitoys12/maxim-broadcast-release-plugin/raw/main/MaximBroadcast-Setup.exe">Descargar instalador</a>
+            <span class="hash" title="7f7ef1dc640f673f88d2f2e9bc008a89f8c0728f74eb6ac0fb12197f5a092794">SHA-256 7f7ef1dc640f673f…</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card__tag"><span class="mono">Windows · .exe</span><span class="mono">213 KB</span></div>
+          <h3>Maxim Editor PC</h3>
+          <p>Aplicación de escritorio nativa para diseñar zócalos, overlays y tercios inferiores con aceleración local.</p>
+          <div class="card__foot">
+            <a class="btn btn--ghost" href="https://github.com/luisitoys12/maxim-broadcast-release-plugin/raw/main/MaximEditor.exe">Descargar editor</a>
+            <span class="hash" title="1347478a8cca23cd49f19023b50ce0b8ae36b47f9047f8c0f0daafaf3bf1c8b5">SHA-256 1347478a8cca23cd…</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card__tag"><span class="mono">Android · .apk</span><span class="mono">12.9 MB</span></div>
+          <h3>APK Android</h3>
+          <p>App híbrida: mesa de playout remota y diseñador de overlays local, sin conexión, en tu tableta o teléfono.</p>
+          <div class="card__foot">
+            <a class="btn btn--ghost" href="https://github.com/luisitoys12/maxim-broadcast-release-plugin/raw/main/MaximRemote.apk">Descargar APK</a>
+            <span class="hash" title="561339f89f7356b3b78a0e392339f664a950bcbd026bded1bd443892a6dc3cd6">SHA-256 561339f89f7356b3…</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="block__head">
+        <div>
+          <div class="sec-label">Requisitos</div>
+          <h2>Antes de instalar</h2>
+        </div>
+        <p>La suite se instala sobre una copia de OBS Studio 32 o superior. Cierra OBS antes de ejecutar el instalador.</p>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step__num">PC</div>
+          <h3>Windows 10 u 11</h3>
+          <p>OBS Studio 32 o superior instalado. El instalador copia el plugin y registra el menú <strong>Maxim Broadcast</strong>.</p>
+        </div>
+        <div class="step">
+          <div class="step__num">MÓVIL</div>
+          <h3>Android</h3>
+          <p>Al abrir la APK, Android pedirá autorizar la instalación desde el navegador. Es el paso normal para cualquier APK fuera de Play Store.</p>
+        </div>
+        <div class="step">
+          <div class="step__num">VERIFICAR</div>
+          <h3>Huella SHA-256</h3>
+          <p>Cada tarjeta muestra el inicio de la huella del archivo. En Windows puedes comprobarla con <code>certutil -hashfile</code>.</p>
+        </div>
+      </div>
+
+      <p class="note">Cómo usar el playout, los filtros y el SRT: <a href="about.html">guía y tutoriales</a>.</p>
+    </div>
+  </section>
+
+  <section class="closing">
+    <div class="wrap">
+      <div class="closing__box">
+        <div>
+          <h2>Código y versiones</h2>
+          <p>El instalador, el editor y la APK se publican en el repositorio del proyecto.</p>
+        </div>
+        <a class="btn btn--ghost" href="https://github.com/luisitoys12/maxim-broadcast-release-plugin" target="_blank" rel="noopener">Abrir GitHub</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div class="foot__brand">
+        <a class="brand" href="index.html">
+          <img src="media/icon.svg" alt="" width="30" height="30">
+          <span class="brand__name">Maxim <span>Broadcast</span></span>
+        </a>
+        <p>Suite libre de playout, gráficos y control en vivo para OBS Studio. Tecnología de radio, creada por pasión y compartida con libertad.</p>
+      </div>
+      <div class="foot">
+        <h4>Producto</h4>
+        <ul>
+          <li><a href="index.html#descargas">Descargas</a></li>
+          <li><a href="index.html#funciones">Funciones</a></li>
+          <li><a href="index.html#instalar">Instalación</a></li>
+        </ul>
+      </div>
+      <div class="foot">
+        <h4>Recursos</h4>
+        <ul>
+          <li><a href="about.html">Guía y tutoriales</a></li>
+          <li><a href="https://github.com/luisitoys12/maxim-broadcast-release-plugin" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="index.html#dmca">Aviso legal</a></li>
+        </ul>
+      </div>
+      <div class="foot">
+        <h4>Otros proyectos</h4>
+        <ul>
+          <li><a href="procrastin.html">Procrastin (beta)</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot__bottom">
+      <span>© 2026 Maxim Broadcast. Desarrollado por luisitoys12.</span>
+      <span>Licencia GPL v2 · Sin cuentas · Sin suscripciones</span>
+    </div>
+  </div>
+</footer>
 
 </body>
 </html>
